@@ -1,0 +1,37 @@
+name: newman
+
+# Draft workflow. The collection calls the public ReqRes API
+# (https://reqres.in) and needs outbound network access; it is not an
+# offline unit test. The collection already sends ReqRes's documented
+# free-plan header (x-api-key: reqres-free-v1).
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  newman:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install Newman
+        run: npm install -g newman newman-reporter-htmlextra
+
+      - name: Run ReqRes collection
+        working-directory: Postman_API_Testing
+        run: |
+          mkdir -p reports newman
+          newman run collections/reqres_collection.json \
+            -e environments/reqres_environment.json \
+            -d data/users.csv \
+            -r cli,htmlextra \
+            --reporter-htmlextra-export reports/report.html
