@@ -1,3 +1,7 @@
 node_modules/
 .DS_Store
 *.log
+
+# Generated Newman / htmlextra reports
+Postman_API_Testing/reports/
+Postman_API_Testing/newman/

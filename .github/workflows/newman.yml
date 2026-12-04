@@ -1,0 +1,44 @@
+name: newman
+
+# The collection calls the public ReqRes API (https://reqres.in)
+# and needs outbound network access; it is not an offline unit test.
+# The collection already sends ReqRes's documented free-plan header
+# (x-api-key: reqres-free-v1).
+#
+# Runs on pull requests to main, on workflow_dispatch, and on a weekly
+# Monday schedule. The 1500ms latency assertion is advisory here
+# (ENFORCE_LATENCY=false). Status, body, and header checks still fail
+# the job when they fail.
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    # Mondays at 12:00 UTC (7:00 AM EST / 8:00 AM EDT)
+    - cron: "0 12 * * 1"
+
+jobs:
+  newman:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install Newman
+        run: npm install -g newman newman-reporter-htmlextra
+
+      - name: Run ReqRes collection
+        working-directory: Postman_API_Testing
+        run: |
+          mkdir -p reports newman
+          newman run collections/reqres_collection.json \
+            -e environments/reqres_environment.json \
+            -d data/users.csv \
+            --env-var ENFORCE_LATENCY=false \
+            -r cli,htmlextra \
+            --reporter-htmlextra-export reports/report.html

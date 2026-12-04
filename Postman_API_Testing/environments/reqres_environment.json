@@ -31,6 +31,12 @@
 			"value": "/api",
 			"type": "default",
 			"enabled": true
+		},
+		{
+			"key": "ENFORCE_LATENCY",
+			"value": "true",
+			"type": "default",
+			"enabled": true
 		}
 	],
 	"_postman_variable_scope": "environment",
