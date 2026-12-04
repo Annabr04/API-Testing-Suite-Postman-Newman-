@@ -11,7 +11,7 @@ This is a small portfolio project for API test automation. It does not test a pr
 - `Postman_API_Testing/data/users.csv` — synthetic names for data-driven tests
 - `Postman_API_Testing/reports/` and `Postman_API_Testing/newman/` — generated HTML reports (gitignored; not committed)
 - `Postman_API_Testing/Dockerfile` and `docker-compose.yml` — Newman in a container
-- `.github/workflows/newman.yml` — draft CI workflow (manual `workflow_dispatch` and a weekly Monday schedule; not on push or pull request)
+- `.github/workflows/newman.yml` — CI workflow on pull requests to `main`, manual `workflow_dispatch`, and a weekly Monday schedule
 
 ## Run with Newman
 

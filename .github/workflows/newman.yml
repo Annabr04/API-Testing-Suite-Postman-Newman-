@@ -5,12 +5,14 @@ name: newman
 # The collection already sends ReqRes's documented free-plan header
 # (x-api-key: reqres-free-v1).
 #
-# Manual and weekly runs only — a flaky or slow public API should not
-# fail pull-request CI. The 1500ms latency assertion is advisory here
+# Runs on pull requests to main, on workflow_dispatch, and on a weekly
+# Monday schedule. The 1500ms latency assertion is advisory here
 # (ENFORCE_LATENCY=false). Status, body, and header checks still fail
 # the job when they fail.
 
 on:
+  pull_request:
+    branches: [main]
   workflow_dispatch:
   schedule:
     # Mondays at 12:00 UTC (7:00 AM EST / 8:00 AM EDT)
