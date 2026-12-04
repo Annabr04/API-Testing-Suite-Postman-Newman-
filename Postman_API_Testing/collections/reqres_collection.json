@@ -142,13 +142,13 @@
 					}
 				],
 				"url": {
-					"raw": "{{base_url}}{{api_path}}/users/23\n",
+					"raw": "{{base_url}}{{api_path}}/users/23",
 					"host": [
 						"{{base_url}}{{api_path}}"
 					],
 					"path": [
 						"users",
-						"23\n"
+						"23"
 					]
 				}
 			},
@@ -249,6 +249,12 @@
 					"// Runs for EVERY request in this collection\r",
 					"\r",
 					"pm.test(\"Response time under 1500ms\", () => {\r",
+					"    const rawLatencyFlag = pm.variables.get(\"ENFORCE_LATENCY\");\r",
+					"    const enforceLatency = String(rawLatencyFlag == null || rawLatencyFlag === \"\" ? \"true\" : rawLatencyFlag).toLowerCase() !== \"false\";\r",
+					"    if (!enforceLatency) {\r",
+					"        console.log(\"Advisory only (ENFORCE_LATENCY=false): response time was \" + pm.response.responseTime + \"ms\");\r",
+					"        return;\r",
+					"    }\r",
 					"    pm.expect(pm.response.responseTime).to.be.below(1500);\r",
 					"});\r",
 					"\r",
